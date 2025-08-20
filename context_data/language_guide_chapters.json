@@ -1,0 +1,198 @@
+[
+  {
+    "title": "The Basics",
+    "slug": "thebasics",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/thebasics.json",
+    "short": "Swift provides many fundamental data types, including Int for integers, Double for floating-point values, Bool for Boolean values, and String for text. Swift also provides powerful versions of the three primary collection types, Array, Set, and Dictionary, as described in ."
+  },
+  {
+    "title": "Basic Operators",
+    "slug": "basicoperators",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/basicoperators.json",
+    "short": "An  is a special symbol or phrase that you use to check, change, or combine values. For example, the addition operator (+) adds two numbers, as in let i = 1 + 2, and the logical AND operator (&&) combines two Boolean values, as in if enteredDoorCode && passedRetinaScan."
+  },
+  {
+    "title": "Strings and Characters",
+    "slug": "stringsandcharacters",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/stringsandcharacters/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/stringsandcharacters.json",
+    "short": "A  is a series of characters, such as \"hello, world\" or \"albatross\". Swift strings are represented by the String type. The contents of a String can be accessed in various ways, including as a collection of Character values."
+  },
+  {
+    "title": "Collection Types",
+    "slug": "collectiontypes",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/collectiontypes.json",
+    "short": "Swift provides three primary , known as arrays, sets, and dictionaries, for storing collections of values. Arrays are ordered collections of values. Sets are unordered collections of unique values. Dictionaries are unordered collections of key-value associations."
+  },
+  {
+    "title": "Control Flow",
+    "slug": "controlflow",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/controlflow.json",
+    "short": "Swift provides a variety of control flow statements. These include while loops to perform a task multiple times; if, guard, and switch statements to execute different branches of code based on certain conditions; and statements such as break and continue to transfer the flow of execution to another point in your code. Swift provides a for-in loop that makes it easy to iterate over arrays, dictionaries, ranges, strings, and other sequences. Swift also provides defer statements, which wrap code to be executed when leaving the current scope."
+  },
+  {
+    "title": "Functions",
+    "slug": "functions",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/functions/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/functions.json",
+    "short": "are self-contained chunks of code that perform a specific task. You give a function a name that identifies what it does, and this name is used to “call” the function to perform its task when needed."
+  },
+  {
+    "title": "Closures",
+    "slug": "closures",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/closures.json",
+    "short": "are self-contained blocks of functionality that can be passed around and used in your code. Closures in Swift are similar to closures, anonymous functions, lambdas, and blocks in other programming languages."
+  },
+  {
+    "title": "Enumerations",
+    "slug": "enumerations",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/enumerations.json",
+    "short": "An  defines a common type for a group of related values and enables you to work with those values in a type-safe way within your code."
+  },
+  {
+    "title": "Structures and Classes",
+    "slug": "classesandstructures",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/classesandstructures.json",
+    "short": "and  are general-purpose, flexible constructs that become the building blocks of your program’s code. You define properties and methods to add functionality to your structures and classes using the same syntax you use to define constants, variables, and functions."
+  },
+  {
+    "title": "Properties",
+    "slug": "properties",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/properties.json",
+    "short": "associate values with a particular class, structure, or enumeration. Stored properties store constant and variable values as part of an instance, whereas computed properties calculate (rather than store) a value. Computed properties are provided by classes, structures, and enumerations. Stored properties are provided only by classes and structures."
+  },
+  {
+    "title": "Methods",
+    "slug": "methods",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/methods/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/methods.json",
+    "short": "are functions that are associated with a particular type. Classes, structures, and enumerations can all define instance methods, which encapsulate specific tasks and functionality for working with an instance of a given type. Classes, structures, and enumerations can also define type methods, which are associated with the type itself. Type methods are similar to class methods in Objective-C."
+  },
+  {
+    "title": "Subscripts",
+    "slug": "subscripts",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/subscripts/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/subscripts.json",
+    "short": "Classes, structures, and enumerations can define , which are shortcuts for accessing the member elements of a collection, list, or sequence. You use subscripts to set and retrieve values by index without needing separate methods for setting and retrieval. For example, you access elements in an Array instance as someArray[index] and elements in a Dictionary instance as someDictionary[key]."
+  },
+  {
+    "title": "Inheritance",
+    "slug": "inheritance",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/inheritance/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/inheritance.json",
+    "short": "A class can  methods, properties, and other characteristics from another class. When one class inherits from another, the inheriting class is known as a , and the class it inherits from is known as its . Inheritance is a fundamental behavior that differentiates classes from other types in Swift."
+  },
+  {
+    "title": "Initialization",
+    "slug": "initialization",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/initialization.json",
+    "short": "is the process of preparing an instance of a class, structure, or enumeration for use. This process involves setting an initial value for each stored property on that instance and performing any other setup or initialization that’s required before the new instance is ready for use."
+  },
+  {
+    "title": "Deinitialization",
+    "slug": "deinitialization",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/deinitialization/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/deinitialization.json",
+    "short": "A  is called immediately before a class instance is deallocated. You write deinitializers with the deinit keyword, similar to how initializers are written with the init keyword. Deinitializers are only available on class types."
+  },
+  {
+    "title": "Optional Chaining",
+    "slug": "optionalchaining",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/optionalchaining.json",
+    "short": "is a process for querying and calling properties, methods, and subscripts on an optional that might currently be nil. If the optional contains a value, the property, method, or subscript call succeeds; if the optional is nil, the property, method, or subscript call returns nil. Multiple queries can be chained together, and the entire chain fails gracefully if any link in the chain is nil."
+  },
+  {
+    "title": "Error Handling",
+    "slug": "errorhandling",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/errorhandling.json",
+    "short": "is the process of responding to and recovering from error conditions in your program. Swift provides first-class support for throwing, catching, propagating, and manipulating recoverable errors at runtime."
+  },
+  {
+    "title": "Concurrency",
+    "slug": "concurrency",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/concurrency.json",
+    "short": "Swift has built-in support for writing asynchronous and parallel code in a structured way.  can be suspended and resumed later, although only one piece of the program executes at a time. Suspending and resuming code in your program lets it continue to make progress on short-term operations like updating its UI while continuing to work on long-running operations like fetching data over the network or parsing files.  means multiple pieces of code run simultaneously — for example, a computer with a four-core processor can run four pieces of code at the same time, with each core carrying out one of the tasks. A program that uses parallel and asynchronous code carries out multiple operations at a time, and it suspends operations that are waiting for an external system. The rest of this chapter uses the term  to refer to this common combination of asynchronous and parallel code."
+  },
+  {
+    "title": "Type Casting",
+    "slug": "typecasting",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/typecasting/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/typecasting.json",
+    "short": "is a way to check the type of an instance, or to treat that instance as a different superclass or subclass from somewhere else in its own class hierarchy."
+  },
+  {
+    "title": "Nested Types",
+    "slug": "nestedtypes",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/nestedtypes/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/nestedtypes.json",
+    "short": "Enumerations are often created to support a specific class or structure’s functionality. Similarly, it can be convenient to define utility structures purely for use within the context of a more complex type, and protocols that are normally used in conjunction with a specific type. To accomplish this, Swift enables you to define , whereby you nest supporting types like enumerations, structures, and protocols within the definition of the type they support."
+  },
+  {
+    "title": "Extensions",
+    "slug": "extensions",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/extensions/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/extensions.json",
+    "short": "add new functionality to an existing class, structure, enumeration, or protocol type. This includes the ability to extend types for which you don’t have access to the original source code (known as ). Extensions are similar to categories in Objective-C. (Unlike Objective-C categories, Swift extensions don’t have names.)"
+  },
+  {
+    "title": "Protocols",
+    "slug": "protocols",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/protocols.json",
+    "short": "A  defines a blueprint of methods, properties, and other requirements that suit a particular task or piece of functionality. The protocol can then be  by a class, structure, or enumeration to provide an actual implementation of those requirements. Any type that satisfies the requirements of a protocol is said to  to that protocol."
+  },
+  {
+    "title": "Opaque and Boxed Protocol Types",
+    "slug": "opaquetypes",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/opaquetypes/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/opaquetypes.json",
+    "short": "Swift provides two ways to hide details about a value’s type: opaque types and boxed protocol types. Hiding type information is useful at boundaries between a module and code that calls into the module, because the underlying type of the return value can remain private."
+  },
+  {
+    "title": "Generics",
+    "slug": "generics",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/generics/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/generics.json",
+    "short": "enables you to write flexible, reusable functions and types that can work with any type, subject to requirements that you define. You can write code that avoids duplication and expresses its intent in a clear, abstracted manner."
+  },
+  {
+    "title": "Automatic Reference Counting",
+    "slug": "automaticreferencecounting",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/automaticreferencecounting.json",
+    "short": "Swift uses  (ARC) to track and manage your app’s memory usage. In most cases, this means that memory management “just works” in Swift, and you don’t need to think about memory management yourself. ARC automatically frees up the memory used by class instances when those instances are no longer needed."
+  },
+  {
+    "title": "Memory Safety",
+    "slug": "memorysafety",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/memorysafety/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/memorysafety.json",
+    "short": "By default, Swift prevents unsafe behavior from happening in your code. For example, Swift ensures that variables are initialized before they’re used, memory isn’t accessed after it’s been deallocated, and array indices are checked for out-of-bounds errors."
+  },
+  {
+    "title": "Access Control",
+    "slug": "accesscontrol",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/accesscontrol/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/accesscontrol.json",
+    "short": "restricts access to parts of your code from code in other source files and modules. This feature enables you to hide the implementation details of your code, and to specify a preferred interface through which that code can be accessed and used."
+  },
+  {
+    "title": "Advanced Operators",
+    "slug": "advancedoperators",
+    "doc_url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/advancedoperators/",
+    "data_url": "https://docs.swift.org/swift-book/data/documentation/the-swift-programming-language/advancedoperators.json",
+    "short": "In addition to the operators described in , Swift provides several advanced operators that perform more complex value manipulation. These include all of the bitwise and bit shifting operators you will be familiar with from C and Objective-C."
+  }
+]
