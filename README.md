@@ -11,7 +11,10 @@ This project creates a vector store from the **Swift Language Guide** and allows
 - Indexes the official Swift Language Guide.
 - Uses **OpenAI embeddings** (`text-embedding-3-large`) for text representation.
 - Vector store powered by **Chroma**.
-- **LangChain RAG pipeline** for query answering.
+- **Dual query modes**:
+  - **LangChain** simple vector search with similarity scores
+  - **LlamaIndex RAG pipeline** for synthesized answers with source citations
+- Support for multiple LLM providers (OpenAI GPT-4, Ollama local models).
 - Utilities for chunk validation, vector store creation, and query testing.
 
 ---
@@ -54,6 +57,25 @@ Create a `.env` file with your OpenAI API key:
 OPENAI_API_KEY=sk-xxxxx
 ```
 
+### Additional Dependencies for LlamaIndex
+The project now includes LlamaIndex integration with the following packages:
+- `llama-index-core`
+- `llama-index-embeddings-openai`
+- `llama-index-vector-stores-chroma` 
+- `llama-index-llms-openai`
+- `llama-index-llms-ollama` (for local model support)
+
+### Local LLM Setup (Optional)
+To use Ollama for local LLM inference:
+
+```bash
+# Install Ollama (macOS/Linux)
+curl -fsSL https://ollama.ai/install.sh | sh
+
+# Pull a model (example)
+ollama pull gpt-oss:120b
+```
+
 ---
 
 ## 🏗️ Build the Vector Store
@@ -69,42 +91,61 @@ and stores the embeddings in **Chroma**.
 
 ## 🔎 Query the Store
 
+The `test_query_store.py` script supports two query modes:
+
+### 1. LlamaIndex RAG Mode (Default)
+Returns synthesized answers with source citations using LLM:
+
 ```bash
 python test_query_store.py
 ```
 
-Example output:
-
+Example LlamaIndex output:
 ```
-/Users/genry/.pyenv/versions/3.11.12/bin/python /Users/genry/Lang/rag-swift-docs/test_query_store.py 
+================================================================================
+LlamaIndex answer (provider=ollama, top_k=5)
+--------------------------------------------------------------------------------
+Swift concurrency is a comprehensive system for writing asynchronous and parallel code. It includes several key components:
+
+**Asynchronous Functions**: Functions marked with `async` that can be suspended during execution, allowing other code to run while waiting for operations to complete.
+
+**Actors**: Reference types that provide safe access to their mutable state from concurrent code, ensuring data isolation and preventing data races.
+
+**Structured Concurrency**: Using `async let` and task groups to create child tasks with automatic cleanup and cancellation propagation.
+
+**Unstructured Concurrency**: Creating independent tasks using `Task.init` for fire-and-forget operations.
+
+**Cooperative Cancellation**: A model where tasks check for cancellation and respond appropriately at designated points.
+
+Sources:
+01. Defining and Calling Asynchronous Functions  |  score=0.7234
+    id: 33aee412-b979-5440-8243-afab44479531
+02. Actors  |  score=0.7891
+    id: 5c84ead0-9f47-53a3-b6d2-7cbee1805d2f
+03. Unstructured Concurrency  |  score=0.8234
+    id: 464e8f76-b2fe-5486-9c8c-d7d756002fe5
+================================================================================
+```
+
+### 2. Simple Vector Search Mode
+To use simple similarity search instead, modify the `llamaindex = False` in the script:
+
+Example vector search output:
+```
 01. Isolation  —  [Concurrency]  |  score=0.8963
     id: 623894bc-e75f-5361-b781-fd0b867162f8
-    Isolation The previous sections discuss approaches for splitting up concurrent work. That work can involve changing shared data, such as an app’s UI. If different parts of your…
+    Isolation The previous sections discuss approaches for splitting up concurrent work...
 
 02. Unstructured Concurrency  —  [Concurrency]  |  score=0.9333
     id: 464e8f76-b2fe-5486-9c8c-d7d756002fe5
-    Unstructured Concurrency In addition to the structured approaches to concurrency described in the previous sections, Swift also supports unstructured concurrency. Unlike tasks…
-
-03. Actors  —  [Concurrency]  |  score=0.9507
-    id: 5c84ead0-9f47-53a3-b6d2-7cbee1805d2f
-    Actors Swift provides the main actor for you — you can also define your own actors. Actors let you safely share information between concurrent code. Like classes, actors are…
-
-04. Defining and Calling Asynchronous Functions  —  [Concurrency]  |  score=0.9727
-    id: 33aee412-b979-5440-8243-afab44479531
-    Defining and Calling Asynchronous Functions An or is a special kind of function or method that can be suspended while it’s partway through execution. This is in contrast to…
-
-05. Task Cancellation  —  [Concurrency]  |  score=1.0507
-    id: 0413b225-652f-51ca-9aaf-ff8d114b1ca5
-    Task Cancellation Swift concurrency uses a cooperative cancellation model. Each task checks whether it has been canceled at the appropriate points in its execution, and responds…
-
-06. Characteristics of Memory Access  —  [Memory Safety]  |  score=1.0556
-    id: 7ccf67b5-c1a4-53ef-a8ec-bd6e56a98c70
-    Characteristics of Memory Access There are three characteristics of memory access to consider in the context of conflicting access: whether the access is a read or a write, the…
-
-07. Understanding Conflicting Access to Memory  —  [Memory Safety]  |  score=1.0739
-    id: 3f52ff40-0988-54e0-8d61-324673a3955c
-    Understanding Conflicting Access to Memory Access to memory happens in your code when you do things like set the value of a variable or pass an argument to a function. For…
+    Unstructured Concurrency In addition to the structured approaches to concurrency...
 ```
+
+### Configuration Options
+Edit the `main()` function in `test_query_store.py` to customize:
+- `llm_provider`: Choose between `"openai"` (GPT-4) or `"ollama"` (local models)
+- `llamaindex`: Set to `True` for synthesized answers, `False` for vector search
+- `result_number`: Number of top results to retrieve (default: 5)
 
 ---
 
@@ -123,6 +164,8 @@ python validation.py
 - Add a web UI for exploration and search.
 - Integrate with IDEs as a Swift knowledge assistant.
 - Support alternative embedding models.
+- Add conversation memory for multi-turn Q&A sessions.
+- Implement query refinement and follow-up question suggestions.
 
 ---
 
