@@ -27,7 +27,7 @@ load_dotenv()
 Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-large")
 
 def build_store(documents: list):
-    dim = 3072  # для text-embedding-3-large
+    dim = 3072  # for text-embedding-3-large
     faiss_index = faiss.IndexFlatIP(dim)
     vector_store = FaissVectorStore(faiss_index=faiss_index)
 

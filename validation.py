@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-check_tokens.py
-Checks the size of "content" in tokens for all JSON objects.
-Uses tiktoken and the text-embedding-3-large model (8191 token limit).
-"""
-
 import json
 from pathlib import Path
 import tiktoken
