@@ -10,12 +10,17 @@ This project creates a vector store from the **Swift Language Guide** and allows
 ## 🚀 Features
 - Indexes the official Swift Language Guide.
 - Uses **OpenAI embeddings** (`text-embedding-3-large`) for text representation.
-- Vector store powered by **Chroma**.
-- **Dual query modes**:
-  - **LangChain** simple vector search with similarity scores
-  - **LlamaIndex RAG pipeline** for synthesized answers with source citations
-- Support for multiple LLM providers (OpenAI GPT-4, Ollama local models).
-- Utilities for chunk validation, vector store creation, and query testing.
+- **Multiple Vector Database Support**:
+  - **Chroma** - Local vector database with LangChain and LlamaIndex integration
+  - **FAISS** - High-performance similarity search with LlamaIndex
+  - **Pinecone** - Cloud-based vector database service
+  - **Qdrant** - Open-source vector search engine with full-text search
+- **Flexible Implementation Approaches**:
+  - **LangChain** integration for simple vector search with similarity scores
+  - **LlamaIndex RAG pipeline** for synthesized answers with source citations  
+  - **Native APIs** for direct database interaction
+- Support for multiple LLM providers (OpenAI GPT-4, Gemini, Ollama, and other compatible models).
+- Comprehensive examples and test results for each vector database.
 
 ---
 
@@ -23,13 +28,31 @@ This project creates a vector store from the **Swift Language Guide** and allows
 
 ```
 rag-swift-docs/
-├── create_context_store.py      # build the vector store
-├── test_query_store.py          # test search in the vector store
+├── create_context_store.py      # build the vector store (legacy)
+├── test_query_store.py          # test search in the vector store (legacy)
 ├── validation.py                # validate token size of chunks
 ├── context_data/
 │   ├── language_guide_chapters.json  # description of the root Swift docs page
 │   └── language_guide_topics.json    # pre-chunked data from the Swift Language Guide
-├── .env                         # environment variables (e.g. OPENAI_API_KEY)
+├── chroma/                      # Chroma vector database implementations
+│   ├── langchain_create_chroma.py    # LangChain + Chroma store creation
+│   ├── langchain_test_chroma.py      # LangChain + Chroma testing
+│   ├── llamaindex_create_chroma.py   # LlamaIndex + Chroma store creation
+│   ├── llamaindex_test_chroma.py     # LlamaIndex + Chroma testing
+│   ├── plain_create_chroma.py        # Direct Chroma API store creation
+│   └── plain_test_chroma.py          # Direct Chroma API testing
+├── faiss/                       # FAISS vector database implementations
+│   ├── create_faiss_llamaindex.py   # LlamaIndex + FAISS store creation
+│   └── test_faiss_llamaindex.py     # LlamaIndex + FAISS testing
+├── pinecone/                    # Pinecone cloud vector database
+│   ├── create_pinecone.py           # Pinecone store creation
+│   └── test_pinecone.py             # Pinecone testing
+├── qdrant/                      # Qdrant vector database implementations
+│   ├── llamaindex_create_qdrant.py  # LlamaIndex + Qdrant store creation
+│   ├── llamaindex_test_qdrant.py    # LlamaIndex + Qdrant testing
+│   ├── plain_create_qdrant.py       # Direct Qdrant API store creation
+│   └── plain_test_qdrant.py         # Direct Qdrant API testing
+├── .env                         # environment variables
 ├── .gitignore
 └── .python-version
 ```
@@ -51,23 +74,53 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file with your OpenAI API key:
+Create a `.env` file with your API keys:
 
 ```bash
 OPENAI_API_KEY=sk-xxxxx
+PINECONE_API_KEY=your-pinecone-api-key
 ```
 
-### Additional Dependencies for LlamaIndex
-The project now includes LlamaIndex integration with the following packages:
-- `llama-index-core`
-- `llama-index-embeddings-openai`
-- `llama-index-vector-stores-chroma` 
-- `llama-index-llms-openai`
-- `llama-index-llms-ollama` (for local model support)
+### Vector Database Dependencies
 
-### Local LLM Setup (Optional)
-To use Ollama for local LLM inference:
+**For Chroma (Local):**
+```bash
+pip install chromadb langchain-chroma
+```
 
+**For FAISS (Local):**
+```bash
+pip install faiss-cpu  # or faiss-gpu for GPU support
+```
+
+**For Pinecone (Cloud):**
+```bash
+pip install pinecone-client
+```
+
+**For Qdrant (Local/Cloud):**
+```bash
+pip install qdrant-client
+
+# Install Qdrant server locally
+# Download latest release from: https://github.com/qdrant/qdrant/releases
+# Or run with Docker:
+docker pull qdrant/qdrant
+docker run -p 6333:6333 qdrant/qdrant
+```
+
+**For LlamaIndex Integration:**
+```bash
+pip install llama-index-core llama-index-embeddings-openai llama-index-llms-openai llama-index-llms-ollama
+pip install llama-index-vector-stores-chroma llama-index-vector-stores-faiss llama-index-vector-stores-qdrant
+```
+
+### LLM Provider Setup
+
+**OpenAI (Cloud):**
+Set your API key in the `.env` file - no additional setup required.
+
+**Local LLM with Ollama (Optional):**
 ```bash
 # Install Ollama (macOS/Linux)
 curl -fsSL https://ollama.ai/install.sh | sh
@@ -76,76 +129,105 @@ curl -fsSL https://ollama.ai/install.sh | sh
 ollama pull gpt-oss:120b
 ```
 
+**Other LLM Providers:**
+The LlamaIndex framework supports many LLM providers including:
+- **Google Gemini** - Set `GOOGLE_API_KEY` in your `.env` file
+- **Anthropic Claude** - Set `ANTHROPIC_API_KEY` in your `.env` file  
+- **Cohere** - Set `COHERE_API_KEY` in your `.env` file
+- **Hugging Face** - Local or hosted models via transformers library
+- **Azure OpenAI** - Enterprise OpenAI deployment
+
+Modify the LLM configuration in test scripts by changing the `Settings.llm` assignment.
+
 ---
 
-## 🏗️ Build the Vector Store
+## 🏗️ Vector Database Usage
 
+Each vector database implementation includes creation and testing scripts. All examples use the same Swift documentation data from `context_data/language_guide_topics.json`.
+
+### 🔵 Chroma Database
+
+**Create store:**
 ```bash
-python create_context_store.py
+cd chroma/
+python langchain_create_chroma.py    # LangChain approach
+python llamaindex_create_chroma.py   # LlamaIndex approach  
+python plain_create_chroma.py        # Direct API approach
 ```
 
-This script processes the data from `context_data/language_guide_topics.json`  
-and stores the embeddings in **Chroma**.
-
----
-
-## 🔎 Query the Store
-
-The `test_query_store.py` script supports two query modes:
-
-### 1. LlamaIndex RAG Mode (Default)
-Returns synthesized answers with source citations using LLM:
-
+**Test queries:**
 ```bash
-python test_query_store.py
+python llamaindex_test_chroma.py     # RAG with synthesized answers
 ```
 
-Example LlamaIndex output:
+Example LlamaIndex + Chroma output:
 ```
-================================================================================
-LlamaIndex answer (provider=ollama, top_k=5)
---------------------------------------------------------------------------------
-Swift concurrency is a comprehensive system for writing asynchronous and parallel code. It includes several key components:
+Swift's concurrency model introduces several core concepts:
 
-**Asynchronous Functions**: Functions marked with `async` that can be suspended during execution, allowing other code to run while waiting for operations to complete.
-
-**Actors**: Reference types that provide safe access to their mutable state from concurrent code, ensuring data isolation and preventing data races.
-
-**Structured Concurrency**: Using `async let` and task groups to create child tasks with automatic cleanup and cancellation propagation.
-
-**Unstructured Concurrency**: Creating independent tasks using `Task.init` for fire-and-forget operations.
-
-**Cooperative Cancellation**: A model where tasks check for cancellation and respond appropriately at designated points.
+**Actors**: Reference types that protect mutable state so only one task can access it at a time.
+**Isolation**: Swift guarantees data isolation through immutable values, task-owned data, or actor protection.
+**Asynchronous Functions**: Functions marked with `async` that can suspend execution...
 
 Sources:
 01. Defining and Calling Asynchronous Functions  |  score=0.7234
-    id: 33aee412-b979-5440-8243-afab44479531
 02. Actors  |  score=0.7891
-    id: 5c84ead0-9f47-53a3-b6d2-7cbee1805d2f
-03. Unstructured Concurrency  |  score=0.8234
-    id: 464e8f76-b2fe-5486-9c8c-d7d756002fe5
-================================================================================
 ```
 
-### 2. Simple Vector Search Mode
-To use simple similarity search instead, modify the `llamaindex = False` in the script:
+### ⚡ FAISS Database
 
-Example vector search output:
-```
-01. Isolation  —  [Concurrency]  |  score=0.8963
-    id: 623894bc-e75f-5361-b781-fd0b867162f8
-    Isolation The previous sections discuss approaches for splitting up concurrent work...
-
-02. Unstructured Concurrency  —  [Concurrency]  |  score=0.9333
-    id: 464e8f76-b2fe-5486-9c8c-d7d756002fe5
-    Unstructured Concurrency In addition to the structured approaches to concurrency...
+**Create and test:**
+```bash
+cd faiss/
+python create_faiss_llamaindex.py   # Create FAISS index
+python test_faiss_llamaindex.py     # Test with LlamaIndex
 ```
 
-### Configuration Options
-Edit the `main()` function in `test_query_store.py` to customize:
-- `llm_provider`: Choose between `"openai"` (GPT-4) or `"ollama"` (local models)
-- `llamaindex`: Set to `True` for synthesized answers, `False` for vector search
-- `result_number`: Number of top results to retrieve (default: 5)
+### 🌲 Pinecone Database
+
+**Create and test:**
+```bash
+cd pinecone/
+python create_pinecone.py           # Create Pinecone index
+python test_pinecone.py             # Test queries
+```
+
+Example Pinecone output:
+```
+Query: Find information about swift concurrency
+
+Score: 0.5171
+title: Unstructured Concurrency
+text: Unstructured Concurrency In addition to the structured approaches...
+
+Score: 0.5093  
+title: Defining and Calling Asynchronous Functions
+text: Defining and Calling Asynchronous Functions An or is a special kind...
+```
+
+### 🚀 Qdrant Database
+
+**Start Qdrant server first:**
+```bash
+# Download from https://github.com/qdrant/qdrant/releases
+# Or use Docker:
+docker run -p 6333:6333 qdrant/qdrant
+```
+
+**Create and test:**
+```bash
+cd qdrant/
+python llamaindex_create_qdrant.py  # LlamaIndex + Qdrant
+python llamaindex_test_qdrant.py    # Test with RAG
+python plain_create_qdrant.py       # Direct API
+python plain_test_qdrant.py         # Direct API testing
+```
+
+### 🔄 Legacy Scripts
+The original scripts are still available for backward compatibility:
+```bash
+python create_context_store.py      # Original Chroma creation
+python test_query_store.py          # Original testing with dual modes
+```
 
 ---
 
@@ -160,12 +242,23 @@ python validation.py
 ---
 
 ## 📌 Roadmap
-- Extend support for other parts of the Swift documentation.
-- Add a web UI for exploration and search.
-- Integrate with IDEs as a Swift knowledge assistant.
-- Support alternative embedding models.
-- Add conversation memory for multi-turn Q&A sessions.
-- Implement query refinement and follow-up question suggestions.
+- **Vector Database Expansion**:
+  - Add Weaviate implementation
+  - Add Milvus support
+  - Benchmark performance across databases
+- **Documentation Enhancement**:
+  - Extend support for other parts of the Swift documentation
+  - Add Swift standard library indexing
+  - Include Swift evolution proposals (SEPs)
+- **User Interface**:
+  - Add a web UI for exploration and search
+  - Create REST API endpoints
+  - Integrate with IDEs as a Swift knowledge assistant
+- **Advanced Features**:
+  - Support alternative embedding models (Cohere, Sentence Transformers)
+  - Add conversation memory for multi-turn Q&A sessions
+  - Implement query refinement and follow-up question suggestions
+  - Add hybrid search (vector + keyword)
 
 ---
 
