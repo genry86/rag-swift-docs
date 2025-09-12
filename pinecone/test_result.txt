@@ -1,0 +1,26 @@
+Query: Find information about swift concurrency
+
+Score: 0.5171
+title: Unstructured Concurrency
+text:
+Unstructured Concurrency In addition to the structured approaches to concurrency described in the previous sections, Swift also supports unstructured concurrency. Unlike tasks that are part of a task
+
+Score: 0.5093
+title: Defining and Calling Asynchronous Functions
+text:
+Defining and Calling Asynchronous Functions An  or  is a special kind of function or method that can be suspended while it’s partway through execution. This is in contrast to ordinary, synchronous fun
+
+Score: 0.5007
+title: Isolation
+text:
+Isolation The previous sections discuss approaches for splitting up concurrent work. That work can involve changing shared data, such as an app’s UI. If different parts of your code can modify the sam
+
+Score: 0.4813
+title: Actors
+text:
+Actors Swift provides the main actor for you — you can also define your own actors. Actors let you safely share information between concurrent code. Like classes, actors are reference types, so the co
+
+Score: 0.4776
+title: Implicit Conformance to a Protocol
+text:
+Implicit Conformance to a Protocol Some protocols are so common that you would write them almost every time you declare a new type. For the following protocols, Swift automatically infers the conforma
