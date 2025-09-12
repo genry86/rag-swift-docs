@@ -16,4 +16,4 @@ __pycache__/
 # Test
 tools/*
 
-data/language_guide_topics/**
+data/*
