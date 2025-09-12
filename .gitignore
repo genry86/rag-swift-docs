@@ -14,6 +14,6 @@ __pycache__/
 .idea/
 
 # Test
-tests/*
+tools/*
 
 data/language_guide_topics/**
