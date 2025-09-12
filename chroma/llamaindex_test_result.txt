@@ -1,0 +1,34 @@
+Swift’s concurrency model introduces several core concepts that let you write safe, asynchronous code.
+
+**Actors**
+- An actor is a reference‑type that protects its mutable state so that only one task can access it at a time.
+- Declare an actor with the `actor` keyword and create instances just like classes or structs.
+- Access to an actor’s properties or methods from outside the actor is asynchronous; you must write `await` before the call. Inside the actor, no `await` is needed because the code already runs on the actor’s isolated context.
+- Because an actor runs only one piece of code at a time, temporary inconsistencies (e.g., updating a collection and a related aggregate value) cannot be observed by other tasks.
+
+**Isolation**
+- Swift guarantees that any piece of data you read or modify is isolated from concurrent mutation.
+- Isolation is achieved in three ways:
+  1. Immutable values are always safe.
+  2. Data owned exclusively by the current task (local variables) cannot be accessed concurrently.
+  3. Data protected by an actor is safe when accessed from code that is also isolated to that actor.
+
+**Unstructured Concurrency**
+- Besides structured task hierarchies, you can launch independent tasks.
+- `Task { … }` creates a child task that inherits the current actor, priority, and task‑local state.
+- `Task.detached { … }` creates a detached task that runs without any actor isolation and does not inherit priority or task‑local values.
+- Both return a `Task` handle that you can `await` for its result or cancel.
+
+**Asynchronous Functions**
+- Mark a function that can suspend with `async`. Calls to such functions must be preceded by `await`.
+- Only code that is itself asynchronous (or in a `@main` entry point, or inside a child task) can invoke `await`.
+- Suspension points let the runtime pause the current task and run other work, enabling efficient use of threads.
+- Asynchronous functions can also `throw`; they are declared with both `async` and `throws`, and callers use `try await`.
+
+**Practical Patterns**
+- Use actors to encapsulate mutable state that may be shared across tasks (e.g., a temperature logger that records measurements and tracks a maximum).
+- Keep code that temporarily puts an actor’s state in an inconsistent condition free of `await` so that no other task can interleave during the update.
+- Convert long‑running or I/O‑bound work into async functions and call them with `await` to avoid blocking threads.
+- When you need fire‑and‑forget work, launch a `Task` or `Task.detached` depending on whether you want the new task to inherit the current actor’s isolation.
+
+Together, these features give Swift a robust, data‑race‑free concurrency model that lets you reason about shared mutable state while still writing expressive asynchronous code.
