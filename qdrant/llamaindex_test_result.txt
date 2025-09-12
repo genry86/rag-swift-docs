@@ -1,0 +1,20 @@
+Swift’s concurrency model gives you tools to write safe, efficient asynchronous code.
+
+**Isolation**
+Swift guarantees that a piece of data is accessed by only one thread at a time. Data is isolated when it is immutable, when it is owned by a single task (e.g., a local variable), or when it is protected by an actor. This prevents data races.
+
+**Actors**
+Actors are reference‑type containers for mutable state. Only one task can interact with an actor’s state at a time, and any access from outside the actor must be awaited. Inside the actor, code runs sequentially without `await`, so temporary invariants can be safely broken and restored.
+
+**Asynchronous Functions**
+Mark a function with `async` to allow it to suspend. Calls to async functions must be prefixed with `await`. An async function can also `throw`, in which case it is declared `async throws` and called with `try await`. The `await` points are the only places where execution can pause, making the flow of concurrent work explicit.
+
+**Unstructured Concurrency**
+You can launch tasks that are not tied to a parent task.
+* `Task { … }` creates a child that inherits the current actor, priority, and task‑local state.
+* `Task.detached { … }` creates an independent task that runs without actor isolation and does not inherit priority or task‑local values. Both return a `Task` handle that can be awaited or cancelled.
+
+**Task Cancellation**
+Cancellation is cooperative. A task can check `Task.isCancelled` or call `Task.checkCancellation()` (which throws `CancellationError`). When cancellation is detected, the task can abort, return `nil`, or perform cleanup before exiting. You can also attach a cancellation handler with `Task.withTaskCancellationHandler` to run custom code when a task is cancelled.
+
+Together, these features let you structure concurrent work, protect shared mutable state, and handle cancellation in a predictable, race‑free manner.

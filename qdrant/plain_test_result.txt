@@ -1,0 +1,43 @@
+#1  score=0.5519
+            title: Isolation
+            head_title: Concurrency
+            source: language_guide_topics.json
+            snippet: Isolation The previous sections discuss approaches for splitting up concurrent work. That work can involve changing shared data, such as an app’s UI. If different parts of your code can modify the sam...
+            id: 623894bc-e75f-5361-b781-fd0b867162f8
+            ---
+#2  score=0.5334
+            title: Unstructured Concurrency
+            head_title: Concurrency
+            source: language_guide_topics.json
+            snippet: Unstructured Concurrency In addition to the structured approaches to concurrency described in the previous sections, Swift also supports unstructured concurrency. Unlike tasks that are part of a task ...
+            id: 464e8f76-b2fe-5486-9c8c-d7d756002fe5
+            ---
+#3  score=0.5248
+            title: Actors
+            head_title: Concurrency
+            source: language_guide_topics.json
+            snippet: Actors Swift provides the main actor for you — you can also define your own actors. Actors let you safely share information between concurrent code. Like classes, actors are reference types, so the co...
+            id: 5c84ead0-9f47-53a3-b6d2-7cbee1805d2f
+            ---
+#4  score=0.5137
+            title: Defining and Calling Asynchronous Functions
+            head_title: Concurrency
+            source: language_guide_topics.json
+            snippet: Defining and Calling Asynchronous Functions An  or  is a special kind of function or method that can be suspended while it’s partway through execution. This is in contrast to ordinary, synchronous fun...
+            id: 33aee412-b979-5440-8243-afab44479531
+            ---
+#5  score=0.4747
+            title: Task Cancellation
+            head_title: Concurrency
+            source: language_guide_topics.json
+            snippet: Task Cancellation Swift concurrency uses a cooperative cancellation model. Each task checks whether it has been canceled at the appropriate points in its execution, and responds to cancellation approp...
+            id: 0413b225-652f-51ca-9aaf-ff8d114b1ca5
+            ---
+---------
+#1
+            title: Unstructured Concurrency
+            head_title: Concurrency
+            source: language_guide_topics.json
+            id: 464e8f76-b2fe-5486-9c8c-d7d756002fe5
+            snippet: Unstructured Concurrency In addition to the structured approaches to concurrency described in the previous sections, Swift also supports unstructured concurrency. Unlike tasks that are part of a task ...
+            ---
