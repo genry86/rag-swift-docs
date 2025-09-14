@@ -66,7 +66,7 @@ def create_vector(text: str):
     vec = resp.data[0].embedding
     return vec
 
-def build_store(namespace: str, documents: List):
+def build_store(namespace: str, documents: List, index):
     vectors = []
 
     for doc in documents:
@@ -89,4 +89,4 @@ if __name__ == "__main__":
 
     # Pinecone
     index = create_index(name=index_name, dim=EMBED_DIM)
-    build_store(namespace=namespace, documents=documents)
+    build_store(namespace=namespace, documents=documents, index=index)
